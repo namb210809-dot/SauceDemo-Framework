@@ -1,45 +1,48 @@
+﻿![Tests](https://github.com/namb210809-dot/SauceDemo-Framework/actions/workflows/tests.yml/badge.svg)
+
 # SauceDemo Framework - Core
 
-Framework kiểm thử UI bằng C#, Selenium WebDriver và NUnit (.NET 8).
+Framework kiá»ƒm thá»­ UI báº±ng C#, Selenium WebDriver vÃ  NUnit (.NET 8).
 
-## Cấu trúc
+## Cáº¥u trÃºc
 - `Pages/`: Page Object Model.
-- `Tests/`: các test case NUnit.
+- `Tests/`: cÃ¡c test case NUnit.
 - `Core/`: BasePage, DriverFactory, BaseTest.
-- `Config/`: cấu hình URL, trình duyệt, timeout, headless.
-- `Data/`: dữ liệu kiểm thử.
-- `Utilities/`: tiện ích dùng chung.
+- `Config/`: cáº¥u hÃ¬nh URL, trÃ¬nh duyá»‡t, timeout, headless.
+- `Data/`: dá»¯ liá»‡u kiá»ƒm thá»­.
+- `Utilities/`: tiá»‡n Ã­ch dÃ¹ng chung.
 
-## Chạy trên Windows PowerShell
-Mở PowerShell tại thư mục chứa file `.csproj`, sau đó chạy:
+## Cháº¡y trÃªn Windows PowerShell
+Má»Ÿ PowerShell táº¡i thÆ° má»¥c chá»©a file `.csproj`, sau Ä‘Ã³ cháº¡y:
 
 ```powershell
 dotnet restore
 dotnet test
 ```
 
-Chạy tuần tự:
+Cháº¡y tuáº§n tá»±:
 ```powershell
 dotnet test -- NUnit.NumberOfTestWorkers=0
 ```
 
-Chạy song song:
+Cháº¡y song song:
 ```powershell
 dotnet test -- NUnit.NumberOfTestWorkers=4
 ```
 
-Lọc nhóm Smoke:
+Lá»c nhÃ³m Smoke:
 ```powershell
 dotnet test --filter "Category=Smoke"
 ```
 
-## Đổi trình duyệt
-Mở `Config/appsettings.json`, sửa `Browser` thành `Chrome` hoặc `Firefox`.
-Có thể đổi `Headless` thành `true` để chạy không hiện cửa sổ trình duyệt.
+## Äá»•i trÃ¬nh duyá»‡t
+Má»Ÿ `Config/appsettings.json`, sá»­a `Browser` thÃ nh `Chrome` hoáº·c `Firefox`.
+CÃ³ thá»ƒ Ä‘á»•i `Headless` thÃ nh `true` Ä‘á»ƒ cháº¡y khÃ´ng hiá»‡n cá»­a sá»• trÃ¬nh duyá»‡t.
 
-## Ghi chú
-- Mỗi test tạo một WebDriver riêng và đóng ở TearDown, tránh dùng chung driver giữa các test.
-- Bật chạy song song ở cấp Fixture bằng `[Parallelizable(ParallelScope.Fixtures)]`.
-- BasePage dùng WebDriverWait (explicit wait), không dùng `Thread.Sleep`.
-- Selenium Manager của Selenium 4 tự tìm/tải driver phù hợp trong môi trường có internet.
-- Namespace dùng thống nhất `SauceDemo_Framework_Core` và các namespace con theo thư mục.
+## Ghi chÃº
+- Má»—i test táº¡o má»™t WebDriver riÃªng vÃ  Ä‘Ã³ng á»Ÿ TearDown, trÃ¡nh dÃ¹ng chung driver giá»¯a cÃ¡c test.
+- Báº­t cháº¡y song song á»Ÿ cáº¥p Fixture báº±ng `[Parallelizable(ParallelScope.Fixtures)]`.
+- BasePage dÃ¹ng WebDriverWait (explicit wait), khÃ´ng dÃ¹ng `Thread.Sleep`.
+- Selenium Manager cá»§a Selenium 4 tá»± tÃ¬m/táº£i driver phÃ¹ há»£p trong mÃ´i trÆ°á»ng cÃ³ internet.
+- Namespace dÃ¹ng thá»‘ng nháº¥t `SauceDemo_Framework_Core` vÃ  cÃ¡c namespace con theo thÆ° má»¥c.
+
