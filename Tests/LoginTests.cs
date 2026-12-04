@@ -1,4 +1,4 @@
-using NUnit.Framework;
+﻿using NUnit.Framework;
 using SauceDemo_Framework_Core.Pages;
 
 namespace SauceDemo_Framework_Core.Tests;
@@ -37,3 +37,5 @@ public class LoginTests : BaseTest
         Assert.That(login.LayThongBaoLoi(), Does.Contain("locked out"));
     }
 }
+
+
