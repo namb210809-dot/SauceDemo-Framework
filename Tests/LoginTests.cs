@@ -24,7 +24,7 @@ public class LoginTests : BaseTest
         var login = new LoginPage(Driver);
         login.DangNhap("standard_user", "sai_mat_khau");
 
-        Assert.That(login.LayThongBaoLoi(), Does.Contain("CO Y LAM SAI"));
+        Assert.That(login.LayThongBaoLoi(), Does.Contain("Username and password do not match"));
     }
 
     [Test]
@@ -37,4 +37,5 @@ public class LoginTests : BaseTest
         Assert.That(login.LayThongBaoLoi(), Does.Contain("locked out"));
     }
 }
+
 
