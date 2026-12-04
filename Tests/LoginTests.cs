@@ -1,4 +1,4 @@
-using NUnit.Framework;
+﻿using NUnit.Framework;
 using SauceDemo_Framework_Core.Pages;
 
 namespace SauceDemo_Framework_Core.Tests;
@@ -24,7 +24,7 @@ public class LoginTests : BaseTest
         var login = new LoginPage(Driver);
         login.DangNhap("standard_user", "sai_mat_khau");
 
-        Assert.That(login.LayThongBaoLoi(), Does.Contain("Username and password do not match"));
+        Assert.That(login.LayThongBaoLoi(), Does.Contain("CO Y LAM SAI"));
     }
 
     [Test]
@@ -37,3 +37,4 @@ public class LoginTests : BaseTest
         Assert.That(login.LayThongBaoLoi(), Does.Contain("locked out"));
     }
 }
+
